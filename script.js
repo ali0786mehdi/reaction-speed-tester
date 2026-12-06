@@ -10,20 +10,11 @@ function getRandomColor() {
 }
 
 function move() {
-  var wh = (Math.random() * 400) + 100;
-
-  // Calculate header height dynamically (h1 + p + extra margin)
-  var headerHeight = 0;
-  var h1 = document.querySelector('h1');
-  var p = document.querySelector('p');
-  if (h1 && p) {
-    headerHeight = h1.offsetHeight + p.offsetHeight + 30; // 30px padding
-  } else {
-    headerHeight = 150; // fallback value
-  }
-
+  var headerBottom = document.querySelector('p').getBoundingClientRect().bottom + window.scrollY;
+  var availableHeight = Math.max(0, window.innerHeight - headerBottom);
+  var wh = Math.min(Math.random() * 400 + 100, window.innerWidth, availableHeight);
   var left = Math.random() * (window.innerWidth - wh);
-  var top = headerHeight + Math.random() * (window.innerHeight - headerHeight - wh);
+  var top = headerBottom + Math.random() * (availableHeight - wh);
 
   var shape = document.getElementById("shape");
   shape.style.width = wh + "px";
@@ -37,6 +28,7 @@ function move() {
 }
 
 move();
+window.addEventListener('resize', move);
 
 document.getElementById("shape").onclick = function () {
   this.style.display = "none";
