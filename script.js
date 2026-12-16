@@ -1,4 +1,6 @@
-var start = new Date().getTime();
+let start;
+let best = Infinity;
+const result = document.getElementById("result");
 
 function getRandomColor() {
   var letters = '0123456789ABCDEF';
@@ -24,16 +26,19 @@ function move() {
   shape.style.backgroundColor = getRandomColor();
   shape.style.display = "block";
 
-  start = new Date().getTime();
+  start = performance.now();
 }
 
 move();
 window.addEventListener('resize', move);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) move();
+});
 
 document.getElementById("shape").onclick = function () {
   this.style.display = "none";
-  var end = new Date().getTime();
-  var timeTaken = (end - start) / 1000;
-  alert(timeTaken+" second");
+  const elapsed = Math.round(performance.now() - start);
+  best = Math.min(best, elapsed);
+  result.textContent = `Last ${elapsed} ms · Best ${best} ms`;
   move();
 };
